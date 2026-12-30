@@ -1,4 +1,3 @@
-// "Suggest an ID" form. Sends the suggestion to your email through FormSubmit.
 (() => {
   const EMAIL = "kennethaurelio24@gmail.com";
 
@@ -27,6 +26,8 @@
       <h2 id="s-title">Suggest an ID</h2>
       <span id="s-record" class="mono"></span>
       <p class="note">Know this insect, or can you confirm its ID? We would appreciate your help. Every suggestion or confirmation makes this record more accurate. Fill in only what you know.</p>
+      <label>Your name (for credit, optional) <input name="person" autocomplete="name"></label>
+      <label>Your email <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required></label>
       <label>Common name <input name="commonName"></label>
       <label>Order <input name="order"></label>
       <label>Family <input name="family"></label>
@@ -109,6 +110,8 @@
           _subject: `[PH Insect Fauna] ID suggestion for ${current.id}: ${current.commonName}`,
           _template: "table",
           _honey: value("_honey"),
+          email: value("email"),
+          Name: value("person") || "(not given)",
           Record: current.id,
           "Common name": line("commonName"),
           Order: line("order"),
