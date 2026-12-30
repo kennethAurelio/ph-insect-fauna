@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Quick View in Philippine Insect Fauna</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <span class="brand">PH Insect Fauna</span>
+      <nav><a href="#catalog">Catalog</a><a href="#why">Why this project</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">FIELD ARCHIVE · STARTING IN BULACAN</span>
+      <h1>A Quick View in Philippine Insect Fauna</h1>
+      <p class="lead">A living catalog of insects photographed alive and undisturbed in their natural habitat.</p>
+      <p class="byline">A project by Kenneth Aurelio</p>
+      <div class="stats">
+        <div><strong>~20,940</strong><span>Baseline recorded species (2000)</span></div>
+        <div><strong>~70%</strong><span>Endemic to the Philippines</span></div>
+        <div><strong>Live, in situ</strong><span>Non-invasive digital vouchers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="catalog">
+    <div class="filter-bar">
+      <div class="wrap bar">
+        <div id="filters" class="pills"></div>
+        <input id="search" type="search" placeholder="Search name, family, location"
+          aria-label="Search by name, family, location or ID">
+      </div>
+    </div>
+    <main class="wrap">
+      <div id="grid" class="grid"></div>
+      <p id="message" hidden></p>
+    </main>
+  </div>
+
+  <section id="why" class="why">
+    <div class="wrap">
+      <h2>Why this project exists</h2>
+      <p class="big">The Philippines is one of the world’s premier biodiversity hotspots, yet there is no single live,
+        real-time national tally of its insects.</p>
+      <p>The best-supported baseline remains roughly 20,940 to 21,000 recorded species, anchored in the 2000
+        NRCP/Baltazar inventory (20,940 species). About 70% of them (14,625 species) are endemic to the archipelago.</p>
+      <div class="reasons">
+        <article>
+          <h3>Thousands of islands</h3>
+          <p>High endemism across the archipelago makes nationwide surveys extraordinarily difficult.</p>
+        </article>
+        <article>
+          <h3>Scattered, aging records</h3>
+          <p>Data is locked in out-of-print checklists or foreign museum collections.</p>
+        </article>
+        <article>
+          <h3>Few active taxonomists</h3>
+          <p>Accessible, modern digital references on local fauna are also scarce.</p>
+        </article>
+        <article>
+          <h3>Everyday habitats overlooked</h3>
+          <p>Expeditions favor remote mountains and forests over lowland, suburban and backyard ecosystems.</p>
+        </article>
+      </div>
+      <p>This is an ongoing, non-invasive effort to slowly help document what lives right around us, bridging a personal
+        passion for entomology with computer science.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap bar">
+      <span>© 2026 Kenneth Aurelio</span>
+      <span>Computer Science Student</span>
+    </div>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="d-name">
+    <button type="button" id="close" aria-label="Close">×</button>
+    <div class="detail">
+      <div id="d-photo"></div>
+      <div class="info">
+        <div class="row"><span id="d-id" class="mono"></span><span id="d-status" class="badge"></span></div>
+        <h2 id="d-name"></h2>
+        <em id="d-sci"></em>
+        <table>
+          <tbody id="d-table"></tbody>
+        </table>
+        <h3>Habitat notes</h3>
+        <p id="d-notes"></p>
+        <a id="d-suggest" target="_blank" rel="noopener">Suggest an ID</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script src="suggest.js"></script>
+</body>
+
+</html>

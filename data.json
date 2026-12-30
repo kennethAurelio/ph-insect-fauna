@@ -1,0 +1,72 @@
+[
+  {
+    "id": "PH-BUL-001",
+    "order": "Orthoptera",
+    "family": "Acrididae",
+    "commonName": "Short-horned Grasshopper",
+    "scientificName": "Pending confirmation",
+    "status": "Tentative",
+    "lifeStage": "Adult",
+    "location": "Saog, Marilao, Bulacan",
+    "date": "2026-05-19",
+    "photographer": "Kenneth Aurelio",
+    "notes": "Perched among green foliage/grasses; lateral view showing tibial spines on hind legs and elongated forewings.",
+    "image": "images/photo-1.jpg"
+  },
+  {
+    "id": "PH-BUL-002",
+    "order": "Lepidoptera",
+    "family": "Nymphalidae",
+    "commonName": "Cruiser Butterfly (Male)",
+    "scientificName": "Vindula erota (tentative)",
+    "status": "Tentative",
+    "lifeStage": "Adult",
+    "location": "Saog, Marilao, Bulacan",
+    "date": "2026-05-25",
+    "photographer": "Isha Amarado",
+    "notes": "Ventral wing view showing orange-brown coloration, wavy dark bands, hindwing ocelli, and short tail.",
+    "image": "images/photo-2.jpg"
+  },
+  {
+    "id": "PH-BUL-003",
+    "order": "Lepidoptera",
+    "family": "Papilionidae",
+    "commonName": "Swallowtail Butterfly",
+    "scientificName": "Papilio sp. (pending confirmation)",
+    "status": "Tentative",
+    "lifeStage": "Adult",
+    "location": "Saog, Marilao, Bulacan",
+    "date": "2026-10-10",
+    "photographer": "Kenneth Aurelio",
+    "notes": "Live foraging shot on flowering shrub (peacock flower), showing dark wings with orange-red hindwing markings and tail.",
+    "image": "images/photo-3.jpg"
+  },
+  {
+    "id": "PH-BUL-004",
+    "order": "Hemiptera",
+    "family": "Coreidae",
+    "commonName": "Leaf-footed Bug Nymphs",
+    "scientificName": "Pending confirmation",
+    "status": "Tentative",
+    "lifeStage": "Nymph",
+    "location": "Saog, Marilao, Bulacan",
+    "date": "2026-10-31",
+    "photographer": "Kenneth Aurelio",
+    "notes": "Juvenile specimens clustered along a green host plant stem; species pending adult reference.",
+    "image": "images/photo-4.jpg"
+  },
+  {
+    "id": "PH-BUL-005",
+    "order": "Coleoptera",
+    "family": "Scarabaeidae",
+    "commonName": "Philippine / Asian Rhinocesros Beetle (Male)",
+    "scientificName": "Xylotrupes",
+    "status": "Tentative",
+    "lifeStage": "Adult",
+    "location": "Poblacion II, Marilao, Bulacan",
+    "date": "[EXIF Date]",
+    "photographer": "Kenneth Aurelio",
+    "notes": "Male specimen perched on tree bark showing prominent throracic and cephalic horns.",
+    "image": "images/photo-5.jpg"
+  }
+]
