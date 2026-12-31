@@ -1,5 +1,18 @@
 (() => {
-  const EMAIL = "eacb06fed176bf40ae947e7df526b4ed";
+  // Paste your Google Apps Script web app URL here (it ends in /exec)
+  const SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbzY9vn-0hFllbbzosWlR0sVGpoTVbtGGeXe0J0EkuwCWUvxkPLgLeMgBCDTqA1TquL9/exec";
+
+  // Also used by contribute.js
+  window.sendToCatalog = async (message) => {
+    // No Content-Type header: Apps Script cannot answer a CORS preflight
+    const response = await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(message),
+    });
+    const result = await response.json();
+    if (!result.success) throw new Error(result.message);
+  };
 
   const style = document.createElement("style");
   style.textContent = `
@@ -100,28 +113,21 @@
       value(key) || `(no suggestion, currently: ${current[key]})`;
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `[PH Insect Fauna] ID suggestion for ${current.id}: ${current.commonName}`,
-          _template: "table",
-          _honey: value("_honey"),
-          email: value("email"),
-          Name: value("person") || "(not given)",
-          Record: current.id,
-          "Common name": line("commonName"),
-          Order: line("order"),
-          Family: line("family"),
-          "Additional notes": value("notes") || "(none)",
-        }),
-      });
-      const result = await response.json();
-      if (!response.ok || String(result.success) !== "true")
-        throw new Error(result.message);
+      if (!value("_honey")) {
+        await window.sendToCatalog({
+          subject: `[PH Insect Fauna] ID suggestion for ${current.id}: ${current.commonName}`,
+          replyTo: value("email"),
+          fields: {
+            Email: value("email"),
+            Name: value("person") || "(not given)",
+            Record: current.id,
+            "Common name": line("commonName"),
+            Order: line("order"),
+            Family: line("family"),
+            "Additional notes": value("notes") || "(none)",
+          },
+        });
+      }
       form.hidden = true;
       thanks.hidden = false;
       thanks.querySelector("h2").id = "s-thanks-title";
