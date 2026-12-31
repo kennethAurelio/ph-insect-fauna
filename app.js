@@ -4,7 +4,6 @@ const $ = (id) => document.getElementById(id);
 let specimens = [];
 let activeOrder = "All";
 
-// Creates an element with safe text (no innerHTML)
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -138,3 +137,16 @@ fetch("data.json")
       "Could not load data.json. Open the site through a local server.";
     $("message").hidden = false;
   });
+
+function markNav() {
+  let current = "";
+  for (const id of ["catalog", "why"]) {
+    if ($(id).getBoundingClientRect().top <= window.innerHeight / 2)
+      current = "#" + id;
+  }
+  for (const link of document.querySelectorAll(".site-header nav a")) {
+    link.classList.toggle("active", link.getAttribute("href") === current);
+  }
+}
+window.addEventListener("scroll", markNav, { passive: true });
+markNav();
