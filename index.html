@@ -87,7 +87,13 @@
   <dialog id="detail" aria-labelledby="d-name">
     <button type="button" id="close" aria-label="Close">×</button>
     <div class="detail">
-      <div id="d-photo"></div>
+      <div class="media">
+        <div id="d-photo"></div>
+        <div class="notes">
+          <h3>Habitat notes</h3>
+          <p id="d-notes"></p>
+        </div>
+      </div>
       <div class="info">
         <div class="row"><span id="d-id" class="mono"></span><span id="d-status" class="badge"></span></div>
         <h2 id="d-name"></h2>
@@ -95,8 +101,6 @@
         <table>
           <tbody id="d-table"></tbody>
         </table>
-        <h3>Habitat notes</h3>
-        <p id="d-notes"></p>
         <a id="d-suggest" target="_blank" rel="noopener">Suggest an ID</a>
       </div>
     </div>
