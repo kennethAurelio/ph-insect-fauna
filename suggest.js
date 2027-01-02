@@ -44,6 +44,12 @@
       <label>Common name <input name="commonName"></label>
       <label>Order <input name="order"></label>
       <label>Family <input name="family"></label>
+      <label>Subfamily <input name="subfamily"></label>
+      <label>Taxon authority <input name="taxonAuthority"></label>
+      <label>Endemism <input name="endemism"></label>
+      <label>Life stage <input name="lifeStage"></label>
+      <label>Sex <input name="sex"></label>
+      <label>Habitat <input name="habitat"></label>
       <label>Additional notes <textarea name="notes" rows="3"></textarea></label>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
       <p id="s-status" role="status"></p>
@@ -64,6 +70,17 @@
   const send = dialog.querySelector('[type="submit"]');
   const thanks = dialog.querySelector("#s-thanks");
   let current = {};
+  const FIELDS = [
+    "commonName",
+    "order",
+    "family",
+    "subfamily",
+    "taxonAuthority",
+    "endemism",
+    "lifeStage",
+    "sex",
+    "habitat",
+  ];
 
   // Reads the current values from the open specimen popup
   function readSpecimen() {
@@ -78,6 +95,12 @@
       commonName: document.getElementById("d-name").textContent,
       order: cell("Order"),
       family: cell("Family"),
+      subfamily: cell("Subfamily"),
+      taxonAuthority: cell("Authority"),
+      endemism: cell("Endemism"),
+      lifeStage: cell("Life stage"),
+      sex: cell("Sex"),
+      habitat: cell("Habitat"),
     };
   }
 
@@ -91,7 +114,7 @@
     status.textContent = "";
     send.disabled = false;
     dialog.querySelector("#s-record").textContent = current.id;
-    for (const key of ["commonName", "order", "family"]) {
+    for (const key of FIELDS) {
       form.elements[key].placeholder = current[key];
     }
     dialog.showModal();
@@ -103,14 +126,14 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const value = (key) => form.elements[key].value.trim();
-    if (!["commonName", "order", "family", "notes"].some(value)) {
+    if (![...FIELDS, "notes"].some(value)) {
       status.textContent = "Please fill in at least one field.";
       return;
     }
     send.disabled = true;
     status.textContent = "Sending...";
     const line = (key) =>
-      value(key) || `(no suggestion, currently: ${current[key]})`;
+      value(key) || `(no suggestion, currently: ${current[key] || "none"})`;
 
     try {
       if (!value("_honey")) {
@@ -124,6 +147,12 @@
             "Common name": line("commonName"),
             Order: line("order"),
             Family: line("family"),
+            Subfamily: line("subfamily"),
+            "Taxon authority": line("taxonAuthority"),
+            Endemism: line("endemism"),
+            "Life stage": line("lifeStage"),
+            Sex: line("sex"),
+            Habitat: line("habitat"),
             "Additional notes": value("notes") || "(none)",
           },
         });

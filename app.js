@@ -59,17 +59,24 @@ function openDetail(s) {
   const rows = [
     ["Order", s.order],
     ["Family", s.family],
+    ["Subfamily", s.subfamily],
+    ["Authority", s.taxonAuthority],
+    ["Endemism", s.endemism],
     ["Life stage", s.lifeStage],
+    ["Sex", s.sex],
+    ["Habitat", s.habitat],
     ["Locality", s.location],
     ["Date", s.date],
     ["Photographer", s.photographer],
   ];
   $("d-table").replaceChildren(
-    ...rows.map(([label, value]) => {
-      const tr = el("tr");
-      tr.append(el("th", "", label), el("td", "", value || "Unknown"));
-      return tr;
-    }),
+    ...rows
+      .filter(([, value]) => value)
+      .map(([label, value]) => {
+        const tr = el("tr");
+        tr.append(el("th", "", label), el("td", "", value));
+        return tr;
+      }),
   );
 
   $("d-notes").textContent = s.notes;
@@ -88,6 +95,7 @@ function render() {
       s.scientificName,
       s.order,
       s.family,
+      s.subfamily,
       s.location,
     ]
       .join(" ")

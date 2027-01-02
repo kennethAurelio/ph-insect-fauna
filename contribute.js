@@ -14,7 +14,7 @@
     #contribute .note { margin: 0; font-size: 14px; color: var(--muted); }
     #contribute label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500; }
     #contribute label.inline { flex-direction: row; align-items: center; gap: 10px; min-height: 32px; font-weight: 400; }
-    #contribute input:not([type="radio"], [type="checkbox"]) { width: 100%; padding: 10px 12px; border: 1px solid #8A8F86; font: 14px Inter, sans-serif; }
+    #contribute input:not([type="radio"], [type="checkbox"]), #contribute select { width: 100%; padding: 10px 12px; border: 1px solid #8A8F86; font: 14px Inter, sans-serif; }
     #contribute .actions { display: flex; justify-content: flex-end; gap: 8px; }
     #contribute button.secondary { background: #fff; color: var(--green); }
     #c-error { margin: 0; font-size: 14px; color: #9B1C1C; }
@@ -46,8 +46,18 @@
         <label>Common name <input name="Common name"></label>
         <label>Order <input name="Order"></label>
         <label>Family <input name="Family"></label>
+        <label>Subfamily <input name="Subfamily"></label>
         <label>Scientific name <input name="Scientific name"></label>
+        <label>Taxon authority <input name="Taxon authority" placeholder="e.g. Linnaeus, 1758"></label>
+        <label>Endemism <input name="Endemism" placeholder="e.g. Native, Philippine Endemic"></label>
       </fieldset>
+      <label>Life stage (optional)
+        <select name="Life stage"><option value="">Not sure</option><option>Adult</option><option>Nymph</option><option>Larva</option><option>Pupa</option><option>Egg</option></select>
+      </label>
+      <label>Sex (optional)
+        <select name="Sex"><option value="">Not sure</option><option>Male</option><option>Female</option></select>
+      </label>
+      <label>Habitat (optional) <input name="Habitat" placeholder="e.g. garden, tree trunk"></label>
       <label>Date captured <input type="date" name="Date captured" required></label>
       <label>Photographer <input name="Photographer" autocomplete="name" required></label>
       <label>Where was it taken? <input name="Location" placeholder="Barangay, town, province" required></label>
